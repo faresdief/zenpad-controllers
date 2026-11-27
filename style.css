@@ -187,3 +187,4 @@ body.pp-page footer{padding-bottom:110px}
 .mini div{display:flex;gap:8px;align-items:center}.mini svg{width:20px;height:20px;flex:none}
 .price{flex-wrap:wrap;gap:0 10px}
 .fp{grid-template-columns:minmax(0,1fr)}.fp .row{min-width:0}.fp .chips{min-width:0}
+.wrap.hero{padding-left:18px;padding-right:18px}@media(min-width:760px){.wrap.hero{padding-left:18px;padding-right:18px}}
