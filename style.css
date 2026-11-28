@@ -188,3 +188,18 @@ body.pp-page footer{padding-bottom:110px}
 .price{flex-wrap:wrap;gap:0 10px}
 .fp{grid-template-columns:minmax(0,1fr)}.fp .row{min-width:0}.fp .chips{min-width:0}
 .wrap.hero{padding-left:18px;padding-right:18px}@media(min-width:760px){.wrap.hero{padding-left:18px;padding-right:18px}}
+
+/* order confirmation step */
+#cartView,#confirmView{display:flex;flex-direction:column;flex:1;min-height:0}
+#cartView #items{flex:1;overflow:auto}
+#confirmView{overflow:auto}
+#send{width:100%}
+#send:disabled{opacity:.55;pointer-events:none}
+.cf-hint{color:var(--mut);font-size:.85rem;margin-bottom:10px}
+.cf-line{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.9rem}
+.cf-f{display:block;font-weight:700;font-size:.9rem;margin-top:8px}
+.cf-f input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 14px;border:1.5px solid #d8d8d8;border-radius:12px;font:inherit;background:#fff}
+.cf-err{display:block;color:#c0392b;font-size:.8rem;min-height:1.1em;margin-top:2px}
+#cfSend{width:100%;margin-top:10px}
+#cfBack{width:100%;margin-top:8px;box-shadow:none}
+#cartView[hidden],#confirmView[hidden]{display:none!important}
