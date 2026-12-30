@@ -72,8 +72,6 @@ $("#cfSend").addEventListener("click",function(){
  location.href=wa("السلام عليكم، عايز أطلب من زين باد:\n"+lines.join("\n")+"\nالإجمالي: "+fmt(sum)+"\nرقم التواصل: "+phone+"\nالعنوان: "+addr);
 });
 /* reveal with stagger */
-var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.1,rootMargin:"0px 0px -40px 0px"}):null;
-function reveal(){$$(".rv:not(.in)").forEach(function(el,i){if(!el.style.getPropertyValue("--d"))el.style.setProperty("--d",(i%4)*90+"ms");io?io.observe(el):el.classList.add("in")})}
 var hd=$("header");function onS(){hd.classList.toggle("sc",scrollY>20)}addEventListener("scroll",onS,{passive:true});onS();
 drawCart();
 /* ---------- home ---------- */
@@ -85,7 +83,7 @@ if($("#grid")){
   if(S.s==="lo")r.sort(function(a,b){return a.p-b.p});if(S.s==="hi")r.sort(function(a,b){return b.p-a.p});if(S.s==="rt")r.sort(function(a,b){return b.r-a.r});
   return r}
  function card(x,i){var off=Math.round((1-x.p/x.o)*100),u="product.html?id="+x.id;
-  return'<article class="card in-a" style="animation-delay:'+i*60+'ms"><a class="ph" href="'+u+'" aria-label="'+x.n+'"><img loading="lazy" width="640" height="640" src="'+x.i+'" alt="'+x.n+'">'+(x.b?'<span class="badge">'+x.b+'</span>':'')+'<span class="off">-'+off+'%</span></a><div class="bd"><span class="plat">'+x.pl+'</span><h3><a href="'+u+'">'+x.n+'</a></h3><p>'+x.d+'</p><div class="rate"><b>★★★★★</b> '+x.r+' · '+x.rv+' تقييم</div><div class="price"><b>'+fmt(x.p)+'</b><s>'+fmt(x.o)+'</s></div><div class="acts"><button class="btn" data-add="'+x.id+'">أضف للسلة</button><a class="btn lk" href="'+u+'">التفاصيل</a></div></div></article>'}
+  return'<article class="card"><a class="ph" href="'+u+'" aria-label="'+x.n+'"><img loading="lazy" width="640" height="640" src="'+x.i+'" alt="'+x.n+'">'+(x.b?'<span class="badge">'+x.b+'</span>':'')+'<span class="off">-'+off+'%</span></a><div class="bd"><span class="plat">'+x.pl+'</span><h3><a href="'+u+'">'+x.n+'</a></h3><p>'+x.d+'</p><div class="price"><b>'+fmt(x.p)+'</b><s>'+fmt(x.o)+'</s></div><div class="acts"><button class="btn" data-add="'+x.id+'">أضف للسلة</button><a class="btn lk" href="'+u+'">التفاصيل</a></div></div></article>'}
  function render(anim){
   var r=list(),g=$("#grid");
   function put(){g.innerHTML=r.length?r.map(card).join(""):'<div class="none"><b>مفيش نتائج بالفلتر ده</b>جرّب نوع أو سعر تاني.</div>';
@@ -117,7 +115,7 @@ if($("#pp")){
   var views=[["1","50% 50%"],["1.9","25% 30%"],["1.9","75% 72%"]];
   $("#crumb").innerHTML='<a href="index.html">الرئيسية</a>›<a href="index.html#products">المنتجات</a>›<a href="index.html#products">'+CN[x.c]+'</a>›<span>'+x.n+'</span>';
   $("#pp").innerHTML='<div class="gal"><div class="main" id="main"><img id="mi" src="'+x.i+'" alt="'+x.n+'" width="900" height="900" fetchpriority="high"></div><div class="th">'+views.map(function(v,i){return'<button data-v="'+i+'" class="'+(i?"":"on")+'" aria-label="صورة '+(i+1)+'"><img src="'+x.i+'" alt="" style="transform:scale('+v[0]+');transform-origin:'+v[1]+'"></button>'}).join("")+'</div></div>'+
-  '<div class="info"><span class="plat">'+x.pl+'</span>'+(x.b?' <span class="badge" style="position:static;display:inline-block">'+x.b+'</span>':'')+'<h1>'+x.n+'</h1><div class="rate"><b>★★★★★</b> '+x.r+' · '+x.rv+' تقييم</div><div class="pr"><b>'+fmt(x.p)+'</b><s>'+fmt(x.o)+'</s><em>وفّر '+off+'%</em></div><p class="ds">'+x.d+'</p><ul class="hl">'+x.hl.map(function(h){return"<li>"+h+"</li>"}).join("")+'</ul>'+
+  '<div class="info"><span class="plat">'+x.pl+'</span>'+(x.b?' <span class="badge" style="position:static;display:inline-block">'+x.b+'</span>':'')+'<h1>'+x.n+'</h1><div class="pr"><b>'+fmt(x.p)+'</b><s>'+fmt(x.o)+'</s><em>وفّر '+off+'%</em></div><p class="ds">'+x.d+'</p><ul class="hl">'+x.hl.map(function(h){return"<li>"+h+"</li>"}).join("")+'</ul>'+
   '<div class="buy"><div class="qb"><button id="qm" aria-label="نقص">−</button><span id="qv">1</span><button id="qp" aria-label="زيادة">+</button></div><button class="btn" data-add="'+x.id+'" data-pq="1">أضف للسلة</button><a class="btn ghost" href="#" data-order="'+x.id+'">اطلب على واتساب</a></div>'+
   '<div class="mini"><div><svg class="i" viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> شحن 2 إلى 4 أيام</div><div><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg> دفع عند الاستلام</div><div><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg> ضمان حقيقي</div><div><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg> استبدال 14 يوم</div></div></div>';
   $("#specs").innerHTML=x.sp.map(function(s){return"<tr><td>"+s[0]+"</td><td>"+s[1]+"</td></tr>"}).join("");
@@ -132,4 +130,3 @@ if($("#pp")){
   var bb=$("#bb");function bs(){bb.classList.toggle("on",scrollY>420)}addEventListener("scroll",bs,{passive:true});
  }
 }
-reveal();
